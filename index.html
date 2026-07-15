@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+  <title>Frontend Mentor | Single Price Grid Component</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    body {
+      font-family: 'Karla', sans-serif;
+      background-color: hsl(204, 43%, 93%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      
+    }
+
+    .container {
+      display: grid;
+      grid-auto-columns: 180px;
+      grid-auto-rows: auto;
+      grid-template-areas: 
+      "container1 container1 container1 container1"
+      "container2 container2 container3 container3";
+      
+      border-radius: 8px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .container1 {
+      background-color: white;
+      padding: 2.5rem;
+      border-radius: 8px 8px 0 0;
+      
+    }
+    .container1Content h1 {
+      color: hsl(179, 62%, 43%);
+      font-size: 25px;
+    }
+    .container1Content p {
+      color: hsl(71, 73%, 54%);
+      font-size:1.05rem;
+      font-weight:700;
+    }
+    .container1Content span {
+      color: hsl(218, 22%, 67%);
+      line-height: 1.8;
+      font-size: .95rem;
+    }
+
+    .container2 {
+      background-color: hsl(179, 62%, 43%);
+      padding: 2.5rem;
+      border-radius: 0 0 0 8px;
+    }
+    .container2Content h1 {
+      color: white;
+      font-size: 22px;
+    }
+    .container2Content p {
+      color: white;
+    }
+
+    .price{
+      display:flex;
+      align-items:center;
+      gap:.8rem;
+    }
+    .amount{
+      font-size:2rem;
+      font-weight:700;
+      color:white;
+    }
+    .month{
+      color:hsl(204, 43%, 80%);
+    }
+    
+    .container3 {
+      background-color: hsl(179, 65%, 52%);
+      padding: 2.5rem;
+      border-radius: 0 0 8px;
+      color: white;
+    }
+    .container3Content p {
+      line-height: 10px;
+      font-weight: 300;
+    }
+
+    .signUp {
+      background-color: hsl(71, 73%, 54%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      padding: 1rem;
+      width: 100%;
+      margin-top: 1rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .signUp:hover {
+      background-color: hsl(71, 86%, 58%);
+    }
+    .attribution {
+      position: fixed;
+      bottom: 10px;
+
+    }
+
+    @media (max-width: 475px) {
+      body{
+          padding: 2rem 1.5rem;
+      }
+
+      main{
+          width:100%;
+      }
+
+      .container{
+          width:100%;
+          display:grid;
+          grid-template-columns:1fr;
+          grid-template-areas:
+              "container1"
+              "container2"
+              "container3";
+      }
+
+      .container1,
+      .container2,
+      .container3{
+          padding:1.5rem;
+      }
+
+      .container1{
+          border-radius:8px 8px 0 0;
+      }
+
+      .container2{
+          border-radius:0;
+      }
+
+      .container3{
+          border-radius:0 0 8px 8px;
+      }
+
+      .container1Content h1{
+          font-size:1.4rem;
+      }
+
+      .container1Content p{
+          font-size:1rem;
+          line-height:1.5;
+      }
+
+      .container1Content span{
+          display:block;
+          font-size:.9rem;
+          line-height:1.8;
+      }
+
+      .container2Content h1,
+      .container3Content h1{
+          font-size:1.15rem;
+      }
+
+      .price{
+          margin:1rem 0;
+      }
+
+      .amount{
+          font-size:2rem;
+      }
+
+      .signUp{
+          width:100%;
+          margin-top:2rem;
+      }
+
+      .container3Content p{
+          line-height:1.6;
+          font-size:.9rem;
+      }
+
+      .attribution{
+          margin-top:2rem;
+          text-align:bottom;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="container">
+      <div class="container1" style="grid-area: container1">
+        <div class="container1Content">
+          <h1>Join our community</h1>
+          <p>30-day, hassle-free money back guarantee</p>
+          <span>Gain access to our full library of tutorials along with expert code reviews.<br> Perfect for any developers who are serious about honing their skills.</span>
+        </div>
+      </div>
+
+      <div class="container2" style="grid-area: container2;">
+        <div class="container2Content">
+          <h1>Monthly Subscription</h1>
+          
+          <div class="price">
+            <span class="amount">&dollar;29</span>
+            <span class="month">per month</span>
+          </div>
+          <p>Full access for less than &dollar;1 a day</p>
+        </div>
+        <button type="button" class="signUp"><b>Sign Up</b></button>
+      </div>
+
+      <div class="container3" style="grid-area: container3;">
+        <div class="container3Content">
+          <h1>Why Us</h1>
+          <p>Tutorials by industry experts</p>
+          <p>Peer &amp; expert code review</p>
+          <p>Coding exercises</p>
+          <p>Access to our GitHub repos</p>
+          <p>Community forum</p>
+          <p>Flashcard decks</p>
+          <p>New videos every week</p>
+        </div>
+      </div>
+    </div>
+  </main>
+      <footer class="attribution">
+      Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
+      Coded by <a href="#">Capo</a>.
+    </footer>
+</body>
+</html>
